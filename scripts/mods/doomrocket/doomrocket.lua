@@ -61,6 +61,7 @@ mod:dofile("scripts/mods/doomrocket/rpc")
 
 --adds doomrocket killfeed icon
 UISettings.breed_textures['skaven_doomrocket'] = 'unit_frame_portrait_enemy_doomrocket'
+mod:dofile("scripts/mods/doomrocket/extensions/doomrocket_portrait_frame")
 
 -- #33: knock players back without taking their camera. Vanilla catapulting forces
 -- the victim's camera to face the throw and hides their weapons until they land.
