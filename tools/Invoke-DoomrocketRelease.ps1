@@ -1,3 +1,5 @@
+# HISTORICAL: superseded by the user-directed Tweaker workflow on 2026-09-13.
+# See docs/RELEASE_CHANNELS.md. Do not use this baseline launcher as a fallback.
 [CmdletBinding()]
 param(
     [switch]$PreflightOnly,

@@ -3,6 +3,23 @@
 This checkout is the accepted **public-alpha** release line. These instructions
 apply to human maintainers and AI coding agents.
 
+
+## Build, deploy and upload authority - user ruling, September 13, 2026
+
+Use the working Vermintide 2 Tweaker method exactly. Read
+`docs/RELEASE_CHANNELS.md` and the byte-for-byte upstream copy in
+`docs/upstream/vermintide-2-tweaker/PROJECT_STANDARDS.md`, section 6.6.
+This ruling supersedes older Warlock release/retry instructions below or in
+historical records. Do not invent a separate uploader, use the v0.5.6 baseline
+as a fallback, create an interactive launcher fork, or add a routine Steam
+restart requirement. The canonical workflow is headless and verifies the actual
+Workshop transaction and deployment hashes.
+
+The copied publisher still has its original Tweaker repository/inventory
+bindings. Preserve those facts; do not claim that copying it makes Warlock
+publication integrated or verified. Keep the Warlock material splice and full
+asset pipeline at the build-validation boundary before any deploy/upload.
+
 ## Identity and boundaries
 
 - Canonical GitHub repository: `Ensrick/doomrocket-public`, remote `public`.
@@ -40,9 +57,6 @@ git push public public-alpha:main
 - Never commit `bundleV2`, `.build`, `.mod_bundle`, downloaded logs, or
   game-derived donor payloads.
 - Never use `vmblauncher all`; it has no material-splice checkpoint.
-- Required publication order: clean build, verified material splice, full
-  pipeline, optional deploy, upload, then verify Steam title/visibility,
-  ManifestID, and content size.
 - Both Workshop items are public but share the same internal mod identity.
   Never enable them together and never point this config at the TEST item.
 
@@ -58,8 +72,8 @@ Full pre-upload gate:
 powershell -NoProfile -ExecutionPolicy Bypass -File tools/Test-WarlockPipeline.ps1
 ```
 
-For a release, prefer `tools/Invoke-DoomrocketRelease.ps1`. It runs the guarded
-sequence and is non-publishing unless `-Upload` is supplied explicitly.
+The old `tools/Invoke-DoomrocketRelease.ps1` is historical implementation,
+not the current release authority. Follow the Tweaker workflow linked above.
 
 See `docs/RELEASE_CHANNELS.md`, `CONTRIBUTING.md`, and
 `docs/TESTER_CHECKLIST.md` for the human workflows.
